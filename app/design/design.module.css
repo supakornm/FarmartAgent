@@ -1,0 +1,141 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-section);
+  max-width: var(--size-container);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-base) var(--space-section);
+}
+
+.page h1 {
+  font: var(--type-heading-lg);
+}
+
+.page > section > h3 {
+  font: var(--type-heading-sm);
+}
+
+.page > section {
+  scroll-margin-top: var(--space-base);
+}
+
+.page > section > * + * {
+  margin-top: var(--space-base);
+}
+
+.page > section > h3 {
+  margin-top: var(--space-control);
+}
+
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+.contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  color: var(--green);
+  font: var(--type-nav);
+}
+
+.note,
+.page code {
+  color: var(--muted);
+  font: var(--type-caption);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.swatches,
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.swatches li,
+.samples li {
+  display: grid;
+}
+
+.swatch {
+  height: var(--size-icon);
+  margin-bottom: var(--space-sm);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.type {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-lg) var(--space-control);
+}
+
+.corner {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  margin-bottom: var(--space-sm);
+  background: var(--green-pale);
+  border: 1px solid var(--green);
+}
+
+.space {
+  height: var(--space-lg);
+  margin-bottom: var(--space-sm);
+  background: var(--yellow);
+}
+
+.rules {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: 68ch;
+  padding-left: var(--space-lg);
+  list-style: disc;
+}
+
+.longText {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.specs {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.specs > div {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+}
+
+.specs dt {
+  color: var(--green-dark);
+  font: var(--type-label);
+}
+
+.note strong {
+  font: var(--type-label);
+}
+
+@media (min-width: 720px) {
+  .swatches {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

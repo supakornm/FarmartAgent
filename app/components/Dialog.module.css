@@ -1,0 +1,58 @@
+.dialog {
+  width: calc(100% - 2 * var(--space-base));
+  max-width: var(--size-dialog);
+  max-height: calc(100dvh - 2 * var(--space-base));
+  color: var(--ink);
+  background: var(--white);
+  border: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+/* [open] outranks parent spacing rules, which would push the dialog off centre. */
+.dialog[open] {
+  margin: auto;
+}
+
+.dialog::backdrop {
+  background: var(--green-dark);
+  opacity: 0.6;
+}
+
+/* Keep the page behind from scrolling while the dialog is open. */
+html:has(.dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* Only the body scrolls, so the title and buttons stay visible. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-height: calc(100dvh - 2 * var(--space-base));
+  padding: var(--space-lg);
+}
+
+.panel h2 {
+  font: var(--type-heading-md);
+}
+
+.body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+}
+
+@media (max-width: 719px) {
+  .actions > * {
+    flex: 1;
+  }
+}
