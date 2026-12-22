@@ -26,8 +26,10 @@ export default function Storefront() {
   return (
     <>
       <header className={styles.header}>
-        <div className={styles.bar}>
-          <p className={styles.logo}>Farmart</p>
+        <div className={styles.topbar}>
+          <p className={styles.logo}>
+            <span className={styles.logoMark} aria-hidden="true">🌿</span>Farmart
+          </p>
           <form
             role="search"
             className={styles.search}
@@ -49,8 +51,13 @@ export default function Storefront() {
               </button>
             )}
           </form>
-          {/* Mock menu: only search works in this prototype. */}
-          <nav className={styles.nav} aria-label="เมนูหลัก">
+        </div>
+        {/* Mock navigation: only search works in this prototype. */}
+        <nav className={styles.navBar} aria-label="เมนูหลัก">
+          <div className={styles.navInner}>
+            <button type="button" className={styles.categoryBtn}>
+              หมวดสินค้า
+            </button>
             {menu.map((item, index) => (
               <button
                 key={item}
@@ -60,8 +67,8 @@ export default function Storefront() {
                 {item}
               </button>
             ))}
-          </nav>
-        </div>
+          </div>
+        </nav>
       </header>
 
       <main className={styles.main}>

@@ -1,4 +1,15 @@
-.hero {
+/* Keep Thai phrases whole when lines wrap. */
+.copy span {
+  display: inline-block;
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.banner {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   background: var(--yellow);
@@ -8,11 +19,6 @@
 
 .copy {
   padding: 28px 20px;
-}
-
-/* Keep Thai phrases whole when lines wrap. */
-.copy span {
-  display: inline-block;
 }
 
 .copy h1 {
@@ -41,21 +47,50 @@
 }
 
 .art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.art img {
+  width: 100%;
+  max-width: 280px;
+}
+
+.promo {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: center;
+  gap: 4px;
+  padding: 24px 20px;
+  color: var(--white);
+  background: var(--green);
+  border-radius: 16px;
+}
+
+.promoTag {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.promoBig {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 @media (min-width: 720px) {
-  .hero {
+  .wrap {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .banner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
   }
 
   .copy {
     padding: 40px;
-  }
-
-  .art {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

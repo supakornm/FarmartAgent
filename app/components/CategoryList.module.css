@@ -5,18 +5,38 @@
   margin-top: 16px;
 }
 
-.list li {
+.tile {
   display: grid;
-  padding: 14px 16px;
-  background: var(--green-pale);
-  border-radius: 10px;
+  justify-items: center;
+  gap: 4px;
+  padding: 16px 12px;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
-.list strong {
+.icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 4px;
+  background: var(--yellow);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.icon img {
+  width: 120%;
+  max-width: none;
+}
+
+.tile strong {
   color: var(--green-dark);
 }
 
-.list span {
+.count {
   color: var(--muted);
   font-size: 0.875rem;
 }

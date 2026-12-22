@@ -3,29 +3,27 @@ import styles from "./Hero.module.css";
 
 export default function Hero() {
   return (
-    <section className={styles.hero}>
-      <div className={styles.copy}>
-        <h1>
-          <span>ของสดจากฟาร์ม</span> <span>ถึงครัวคุณ</span>
-        </h1>
-        <p>
-          <span>ผักและผลไม้ตามฤดูกาล</span> <span>ลดสูงสุด 20% ในสัปดาห์นี้</span>
-        </p>
-        {/* Mock button: intentionally does nothing. */}
-        <button type="button">ดูโปรโมชัน</button>
+    <section className={styles.wrap}>
+      <div className={styles.banner}>
+        <div className={styles.copy}>
+          <h1>
+            <span>ของสดจากฟาร์ม</span> <span>ถึงครัวคุณ</span>
+          </h1>
+          <p>
+            <span>ผักและผลไม้ตามฤดูกาล</span> <span>ลดสูงสุด 20% ในสัปดาห์นี้</span>
+          </p>
+          {/* Mock button: intentionally does nothing. */}
+          <button type="button">ดูโปรโมชัน</button>
+        </div>
+        <div className={styles.art} aria-hidden="true">
+          <Image src="/products/mango.svg" alt="" width={400} height={300} />
+        </div>
       </div>
-      <div className={styles.art} aria-hidden="true">
-        {["mango", "tomato", "carrot", "banana"].map((name) => (
-          <Image
-            key={name}
-            src={`/products/${name}.svg`}
-            alt=""
-            width={400}
-            height={300}
-            loading="eager"
-          />
-        ))}
-      </div>
+      <aside className={styles.promo} aria-label="โปรโมชันพิเศษ">
+        <p className={styles.promoTag}>โปรโมชันพิเศษ</p>
+        <p className={styles.promoBig}>ลด 20%</p>
+        <p>สำหรับผักและผลไม้ทุกชนิด</p>
+      </aside>
     </section>
   );
 }
