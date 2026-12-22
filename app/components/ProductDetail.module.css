@@ -1,0 +1,64 @@
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+.image {
+  width: 100%;
+  border-radius: var(--radius-xl);
+}
+
+.category {
+  color: var(--muted);
+  font: var(--type-caption);
+}
+
+.name {
+  font: var(--type-heading-md);
+}
+
+.price {
+  margin: var(--space-md) 0 var(--space-lg);
+  color: var(--green);
+  font: var(--type-display-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.price span {
+  color: var(--muted);
+  font: var(--type-body-md);
+}
+
+.description {
+  font: var(--type-body-lg);
+}
+
+.facts {
+  margin-top: var(--space-lg);
+  border-bottom: 1px solid var(--line);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-xl);
+  }
+
+  .name {
+    font: var(--type-heading-lg);
+  }
+}
