@@ -1,13 +1,15 @@
 # AGENTS.md — Farmart
 ## Project
-- ทำต้นแบบหน้าแรก 1 หน้าสำหรับร้าน Farmart
+- ทำต้นแบบเว็บร้าน Farmart มี 3 หน้า: หน้าหลัก `/`, รายละเอียดสินค้า `/products/[id]` และ design system `/design`
 - Stack: Next.js; ค้นหาบน client
-- ขอบเขต: header/search/navigation, hero, หมวดสินค้า, product grid
+- ขอบเขตหน้าหลัก: header/search/navigation, hero, หมวดสินค้า, product grid
+- ขอบเขตหน้ารายละเอียดสินค้า: breadcrumb, ข้อมูลสินค้า, สินค้าอื่นในร้าน
+- `/design` ใช้ดู token และ component เท่านั้น ไม่มีลิงก์จากหน้าร้าน
 - ใช้สินค้า mock 6 รายการ; ไม่มี API/backend/database
 - รองรับ desktop/mobile; ไม่มี horizontal overflow
-- อ้างอิง [PLAN.md](/Users/supakornmasiri/.copilot/chats/98c31d65-d78e-4d29-9d18-b8b8e3d19bf2/PLAN.md)
+- อ้างอิง [PLAN.md](PLAN.md) สำหรับหน้าหลัก (AC1-AC4) และ [DESIGN.md](DESIGN.md) สำหรับ UI ทุกหน้า
 ## Business rules
-- หน้าหลักเดิมมีเพียงหน้าเดียวและมีฟังก์ชันค้นหาเท่านั้น
+- ฟังก์ชันที่ใช้งานจริงมีเพียงการค้นหาในหน้าหลัก และการเปิดดูรายละเอียดสินค้า
 - ค้นหาตามบางส่วนของชื่อสินค้าแบบไม่แยกตัวพิมพ์เล็ก/ใหญ่
 - กรองบน client จาก mock; แสดงจำนวนผลลัพธ์และ empty state
 - ล้างคำค้นแล้วต้องกลับมาแสดงสินค้าทั้งหมด 6 รายการ
@@ -15,6 +17,11 @@
 - ห้ามเพิ่ม login, signup, cart/checkout, payment, admin หรือ transaction
 - ห้ามทำ API/backend/database, carousel/countdown และฟังก์ชัน mock ให้ใช้งานจริง
 - สีหลัก: เหลือง, ขาว และเขียว
+## Design system
+- อ่าน [DESIGN.md](DESIGN.md) ก่อนสร้างหรือแก้ UI ทุกครั้ง
+- ใช้ component ใน `app/components` ก่อน เพิ่มใหม่เฉพาะเมื่อจำเป็น
+- ห้าม hardcode สีหรือขนาดใน CSS ให้ใช้ตัวแปรจาก `app/globals.css` (ข้อยกเว้นอยู่ใน DESIGN.md)
+- เมื่อเพิ่มหรือแก้ component ให้อัปเดต DESIGN.md และตัวอย่างที่ `/design` ด้วย ถ้าแก้ token ให้แก้ `app/globals.css` ให้ตรงกัน
 ## Glossary
 - หน้าหลัก — Home / หน้า `/`
 - การค้นหา — Search
@@ -24,6 +31,8 @@
 - สินค้าจำลอง — MockProduct
 - โปรโมชันหลัก — Hero
 - ผลลัพธ์ว่าง — EmptyState
+- รายละเอียดสินค้า — ProductDetail / หน้า `/products/[id]`
+- กล่องโต้ตอบ — Dialog
 ## Commands
 - ติดตั้ง dependencies: `npm install`
 - รัน dev: `npm run dev` (http://localhost:3000)
@@ -34,6 +43,7 @@
 - ครบ AC1-AC4 และรองรับ desktop/mobile โดยไม่มี horizontal overflow
 - แสดง mock 6 รายการตามโครงข้อมูลและค้นหาได้ถูกต้องตาม FR-03
 - ไม่มี API/backend/database หรือฟังก์ชันนอกขอบเขต
+- UI ตรงตาม DESIGN.md ไม่มีค่า hardcode และใช้ได้ที่จอกว้าง 375px
 - มีหลักฐานตรวจ AC1-AC4 และโค้ดเปิดหน้าแรกได้
 ## Ask first
 - ถ้าต้องเพิ่มฟังก์ชันนอกเหนือการค้นหา หรือเพิ่มหน้า/ระบบใหม่
