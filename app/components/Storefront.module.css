@@ -1,0 +1,128 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar,
+.main,
+.footer {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 16px;
+  padding-top: 12px;
+  padding-bottom: 4px;
+}
+
+.logo {
+  color: var(--green);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.search {
+  position: relative;
+}
+
+.search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 64px 0 16px;
+  background: var(--green-pale);
+  border: 1px solid var(--green);
+  border-radius: 8px;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.search button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 44px;
+  padding: 0 14px;
+  color: var(--green);
+  font-weight: 600;
+  background: none;
+  border: 0;
+}
+
+.nav {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.nav button {
+  min-height: 44px;
+  font-size: 0.9375rem;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+}
+
+.nav button[aria-current] {
+  color: var(--green);
+  font-weight: 700;
+  border-bottom-color: var(--yellow);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding-top: 20px;
+  padding-bottom: 56px;
+}
+
+.productsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+}
+
+.productsHead p {
+  color: var(--muted);
+}
+
+.footer {
+  padding-top: 20px;
+  padding-bottom: 28px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 900px) {
+  .bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 32px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .nav {
+    grid-column: auto;
+  }
+
+  .main {
+    gap: 56px;
+    padding-top: 28px;
+  }
+}

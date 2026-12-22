@@ -1,0 +1,20 @@
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--green-pale);
+  border-radius: 12px;
+}
+
+.empty p {
+  margin: 4px 0 20px;
+}
+
+.empty button {
+  min-height: 44px;
+  padding: 0 20px;
+  color: var(--white);
+  font-weight: 700;
+  background: var(--green);
+  border: 0;
+  border-radius: 8px;
+}

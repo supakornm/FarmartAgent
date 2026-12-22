@@ -1,0 +1,61 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--yellow);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.copy {
+  padding: 28px 20px;
+}
+
+/* Keep Thai phrases whole when lines wrap. */
+.copy span {
+  display: inline-block;
+}
+
+.copy h1 {
+  font-size: clamp(1.875rem, 4.6vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.copy p {
+  margin: 8px 0 20px;
+  font-size: 1.125rem;
+}
+
+.copy button {
+  min-height: 48px;
+  padding: 0 24px;
+  color: var(--white);
+  font-weight: 700;
+  background: var(--green);
+  border: 0;
+  border-radius: 8px;
+}
+
+.copy button:hover {
+  background: var(--green-dark);
+}
+
+.art {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (min-width: 720px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .copy {
+    padding: 40px;
+  }
+
+  .art {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
