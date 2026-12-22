@@ -1,0 +1,8 @@
+.footer {
+  max-width: var(--size-container);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-base) var(--space-xl);
+  color: var(--muted);
+  font: var(--type-caption);
+  border-top: 1px solid var(--line);
+}

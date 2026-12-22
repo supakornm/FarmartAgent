@@ -1,0 +1,73 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar,
+.navInner {
+  width: 100%;
+  max-width: var(--size-container);
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-base);
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--green);
+  font: var(--type-wordmark);
+}
+
+/* Full-width yellow strip under the search row. */
+.navBar {
+  background: var(--yellow);
+}
+
+.navInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-base);
+  padding-block: var(--space-xs);
+}
+
+.navInner > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  color: var(--ink);
+  font: var(--type-nav);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-block: 3px solid transparent;
+}
+
+.navInner > *:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+}
+
+.navInner > [aria-current] {
+  color: var(--green-dark);
+  border-bottom-color: var(--green);
+}
+
+@media (min-width: 900px) {
+  .topbar {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-xl);
+    padding-block: var(--space-base);
+  }
+}

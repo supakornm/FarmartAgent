@@ -1,0 +1,26 @@
+.button {
+  min-height: var(--size-control);
+  padding: 0 var(--space-control);
+  font: var(--type-button);
+  border: 1px solid var(--green);
+  border-radius: var(--radius-md);
+}
+
+.primary {
+  color: var(--white);
+  background: var(--green);
+}
+
+.primary:hover {
+  background: var(--green-dark);
+}
+
+.secondary {
+  color: var(--green);
+  background: var(--white);
+}
+
+.secondary:hover {
+  color: var(--green-dark);
+  background: var(--green-pale);
+}

@@ -6,9 +6,9 @@ import CategoryList from "./CategoryList";
 import EmptyState from "./EmptyState";
 import Hero from "./Hero";
 import ProductGrid from "./ProductGrid";
+import SiteFooter from "./SiteFooter";
+import SiteHeader from "./SiteHeader";
 import styles from "./Storefront.module.css";
-
-const menu = ["หน้าหลัก", "สินค้าทั้งหมด", "โปรโมชัน", "เกี่ยวกับเรา"];
 
 export default function Storefront() {
   const [query, setQuery] = useState("");
@@ -25,57 +25,38 @@ export default function Storefront() {
 
   return (
     <>
-      <header className={styles.header}>
-        <div className={styles.topbar}>
-          <p className={styles.logo}>
-            <span className={styles.logoMark} aria-hidden="true">🌿</span>Farmart
-          </p>
-          <form
-            role="search"
-            className={styles.search}
-            onSubmit={(event) => event.preventDefault()}
-          >
-            {/* Mock selector: shown for layout only, it does not filter yet. */}
-            <button type="button" className={styles.catSelect}>
-              ทุกหมวดหมู่ ▾
+      <SiteHeader isHome>
+        <form
+          role="search"
+          className={styles.search}
+          onSubmit={(event) => event.preventDefault()}
+        >
+          {/* Mock selector: shown for layout only, it does not filter yet. */}
+          <button type="button" className={styles.catSelect}>
+            ทุกหมวดหมู่ ▾
+          </button>
+          <input
+            ref={inputRef}
+            type="text"
+            enterKeyHint="search"
+            autoComplete="off"
+            aria-label="ค้นหาชื่อสินค้า"
+            placeholder="ค้นหาชื่อสินค้า เช่น มะม่วง"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          {query !== "" && (
+            <button
+              type="button"
+              className={styles.clear}
+              aria-label="ล้างคำค้นหา"
+              onClick={clearSearch}
+            >
+              ล้าง
             </button>
-            <input
-              ref={inputRef}
-              type="text"
-              enterKeyHint="search"
-              autoComplete="off"
-              aria-label="ค้นหาชื่อสินค้า"
-              placeholder="ค้นหาชื่อสินค้า เช่น มะม่วง"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            {query !== "" && (
-              <button
-                type="button"
-                className={styles.clear}
-                aria-label="ล้างคำค้นหา"
-                onClick={clearSearch}
-              >
-                ล้าง
-              </button>
-            )}
-          </form>
-        </div>
-        {/* Mock navigation: only search works in this prototype. */}
-        <nav className={styles.navBar} aria-label="เมนูหลัก">
-          <div className={styles.navInner}>
-            {menu.map((item, index) => (
-              <button
-                key={item}
-                type="button"
-                aria-current={index === 0 ? "page" : undefined}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        </nav>
-      </header>
+          )}
+        </form>
+      </SiteHeader>
 
       <main className={styles.main}>
         {/* Hidden while searching so results sit right below the search box. */}
@@ -105,9 +86,7 @@ export default function Storefront() {
         </section>
       </main>
 
-      <footer className={styles.footer}>
-        Farmart หน้าต้นแบบ สินค้าและราคาเป็นข้อมูลจำลอง
-      </footer>
+      <SiteFooter />
     </>
   );
 }

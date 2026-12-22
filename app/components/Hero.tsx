@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Button from "./Button";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
@@ -13,7 +14,7 @@ export default function Hero() {
             <span>ผักและผลไม้ตามฤดูกาล</span> <span>ลดสูงสุด 20% ในสัปดาห์นี้</span>
           </p>
           {/* Mock button: intentionally does nothing. */}
-          <button type="button">ดูโปรโมชัน</button>
+          <Button>ดูโปรโมชัน</Button>
         </div>
         <div className={styles.art} aria-hidden="true">
           <Image src="/products/hero.svg" alt="" width={800} height={600} priority />
