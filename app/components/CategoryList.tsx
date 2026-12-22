@@ -12,7 +12,7 @@ const categories = [...new Set(products.map((product) => product.category))].map
 
 export default function CategoryList() {
   return (
-    <section aria-labelledby="categories-heading">
+    <section className={styles.band} aria-labelledby="categories-heading">
       <h2 id="categories-heading">หมวดสินค้า</h2>
       <ul className={styles.list}>
         {categories.map((category) => (

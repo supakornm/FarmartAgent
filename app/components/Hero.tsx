@@ -16,7 +16,7 @@ export default function Hero() {
           <button type="button">ดูโปรโมชัน</button>
         </div>
         <div className={styles.art} aria-hidden="true">
-          <Image src="/products/mango.svg" alt="" width={400} height={300} />
+          <Image src="/products/hero.svg" alt="" width={800} height={600} priority />
         </div>
       </div>
       <aside className={styles.promo} aria-label="โปรโมชันพิเศษ">

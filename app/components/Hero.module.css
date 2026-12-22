@@ -48,14 +48,13 @@
 
 .art {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 12px;
 }
 
 .art img {
   width: 100%;
-  max-width: 280px;
+  height: auto;
 }
 
 .promo {

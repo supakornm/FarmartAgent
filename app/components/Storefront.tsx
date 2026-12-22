@@ -35,6 +35,10 @@ export default function Storefront() {
             className={styles.search}
             onSubmit={(event) => event.preventDefault()}
           >
+            {/* Mock selector: shown for layout only, it does not filter yet. */}
+            <button type="button" className={styles.catSelect}>
+              ทุกหมวดหมู่ ▾
+            </button>
             <input
               ref={inputRef}
               type="text"
@@ -46,7 +50,12 @@ export default function Storefront() {
               onChange={(event) => setQuery(event.target.value)}
             />
             {query !== "" && (
-              <button type="button" onClick={clearSearch}>
+              <button
+                type="button"
+                className={styles.clear}
+                aria-label="ล้างคำค้นหา"
+                onClick={clearSearch}
+              >
                 ล้าง
               </button>
             )}
@@ -55,9 +64,6 @@ export default function Storefront() {
         {/* Mock navigation: only search works in this prototype. */}
         <nav className={styles.navBar} aria-label="เมนูหลัก">
           <div className={styles.navInner}>
-            <button type="button" className={styles.categoryBtn}>
-              หมวดสินค้า
-            </button>
             {menu.map((item, index) => (
               <button
                 key={item}
